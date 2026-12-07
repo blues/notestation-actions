@@ -88,7 +88,7 @@ outputs:
       Empty if the Notestation has no GPIO tunnel configured.
 
 runs:
-  using: node20
+  using: node24
   main: index.js
   post: index.js
   post-if: always()
