@@ -1,6 +1,6 @@
 'use strict';
 
-// Dependency-free GitHub Actions node20 script.
+// Dependency-free GitHub Actions node24 script.
 // Serves as both the main step and the post step (distinguished via IS_POST
 // saved state). Main: reserves a Notestation and exports NS_* env vars.
 // Post: sends SIGTERM to release the reservation.
