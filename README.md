@@ -69,7 +69,7 @@ If your job genuinely cannot proceed without a particular interface, name it in
 `required-interfaces` and the action will fail when it does not appear:
 
 ```yaml
-- uses: blues/notestation-actions/reserve_notestation@v1
+- uses: blues/notestation-actions/reserve_notestation@v1.1.0
   with:
     tags: mcu_swan mcu_debugger
     required-interfaces: host_mcu_usb
@@ -102,7 +102,7 @@ Real-world examples:
 
 ```yaml
 - name: Reserve Notestation
-  uses: blues/notestation-actions/reserve_notestation@v1.0.2
+  uses: blues/notestation-actions/reserve_notestation@v1.1.0
   with:
     notestation: barcelona-notestation-1
     timeout: '120'
@@ -119,7 +119,7 @@ Real-world examples:
 
 ```yaml
 - name: Reserve Notestation and flash firmware
-  uses: blues/notestation-actions/reserve_notestation@v1.0.2
+  uses: blues/notestation-actions/reserve_notestation@v1.1.0
   with:
     tags: mcu_swan notecard_debugger
     notecard-firmware: s3://notecard-firmware/
@@ -138,13 +138,13 @@ Real-world examples:
 
 ```yaml
 - name: Install notestation-client
-  uses: blues/notestation-actions/install_notestation_client@v1.0.2
+  uses: blues/notestation-actions/install_notestation_client@v1.1.0
   with:
     version: notestation-v3.9.1
     token: ${{ secrets.NOTESTATION_TOKEN }}
 
 - name: Reserve Notestation
-  uses: blues/notestation-actions/reserve_notestation@v1.0.2
+  uses: blues/notestation-actions/reserve_notestation@v1.1.0
   with:
     notestation: barcelona-notestation-1
     token: ${{ secrets.NOTESTATION_TOKEN }}

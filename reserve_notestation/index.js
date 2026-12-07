@@ -271,22 +271,15 @@ function runMain() {
   log('reservation.json parsed.');
 
   // ── Poll for interface symlinks ──────────────────────────────────────────
-  // Each interface listed in reservation.json gets a PTY symlink created by a
-  // tunnel goroutine. Clients before notestation-v3.9.0 start those goroutines
-  // *after* reservation.json is written, so there is a small window where the
-  // file exists but symlinks don't yet. Later clients write the file after the
-  // symlinks, but a device that is absent still has none. We poll only for the interfaces listed in reservation.json —
-  // never for a fixed set — to avoid waiting for devices that don't exist.
+  // reservation.json lists the interfaces the Notestation is configured with.
+  // The client makes a PTY symlink for each one, but only while the device
+  // presents that interface. Clients before notestation-v3.9.0 make the
+  // symlinks after they write reservation.json, so wait a short time for them.
   //
-  // An interface can also legitimately never appear. reservation.json lists
-  // what the Notestation is *configured* with, but a tunnel only publishes its
-  // symlink while the device is actually presenting that interface. A host MCU
-  // running firmware with no USB console has no host_mcu_usb — and a stock
-  // Zephyr build is exactly that, since most boards default their console to a
-  // UART. So an absent interface is a warning, not a failure: the reservation
-  // is still valid, and reserving is how you would flash the device to
-  // something that does present the interface. Callers that genuinely cannot
-  // proceed without one can name it in `required-interfaces`.
+  // A missing interface is a warning, not a failure. The firmware on a host
+  // MCU decides whether it presents USB, and a job must hold the reservation
+  // to flash new firmware. A job that cannot run without an interface names
+  // it in `required-interfaces`.
 
   const interfaces = reservationData.interfaces || [];
   const requiredInterfaces = getInput('required-interfaces')
